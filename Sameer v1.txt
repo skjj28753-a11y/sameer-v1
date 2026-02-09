@@ -1,0 +1,204 @@
+loadstring([[
+local Players = game:GetService("Players")
+local TextChatService = game:GetService("TextChatService")
+local player = Players.LocalPlayer
+
+-- ==============================
+-- Send "Script Loaded" message
+-- ==============================
+local function sendLoadedMessage()
+    local msg = "0@0@0@@@00@@0@0@0@0@0@@0@0@0@0@0@0@0@0@0@0@0@0@0@0@0@0⚡⚡ SAMEER V1 LOADED🔥🔥"
+    if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+        TextChatService.TextChannels.RBXGeneral:SendAsync(msg)
+    else
+        game:GetService("ReplicatedStorage")
+            .DefaultChatSystemChatEvents
+            .SayMessageRequest:FireServer(msg, "All")
+    end
+end
+sendLoadedMessage()
+
+-- ==============================
+-- 200+ TMKX MEIN LINES
+-- ==============================
+local messages = {}
+local items = {
+    "ALOO 🥔","SAMOSA 🥟","BIRYANI 🍛","PANI PURI 🟡",
+    "WIFI 📶","ROUTER 🛜","LAPTOP 💻","CPU 🖥️",
+    "SERVER 🏢","LAG ⏳","ERROR ❌","REBOOT 🔁",
+    "GAME 🎮","CONTROLLER 🕹️","HEADSET 🎧","MIC 🎤",
+    "SPEAKER 🔊","POWERBANK 🔋","BATTERY 🔋","CABLE 🔌",
+    "SIGNAL 📶","PING ⏱️","FPS 🎞️","NETWORK 🌐",
+    "CLOUD ☁️","FILE 📁","FOLDER 📂","VIRUS 🦠",
+    "ANTIVIRUS 🛡️","FIREWALL 🔥","DATA 💾","SSD ⚡",
+    "RAM 🧠","PROCESSOR 🔥","GPU 🎮","MONITOR 🖥️",
+    "SCREEN 📺","PIXEL 🔲","FRAME 🎞️","ANIMATION 🎬",
+    "YOUTUBE ▶️","TIKTOK 🎵","INSTAGRAM 📸","DISCORD 💬",
+    "TELEGRAM 📲","EMAIL 📧","NOTIFICATION 🔔","APP 🛠️",
+    "LEVEL ⬆️","QUEST 🗺️","TREASURE 💰","SWORD ⚔️",
+    "SHIELD 🛡️","DRAGON 🐉","KING 👑","CASTLE 🏰",
+    "CHAI ☕","PARATHA 🫓","MAGGI 🍜","BURGER 🍔",
+    "PIZZA 🍕","PHONE 📱","TABLET 📲","CAMERA 📷",
+    "PHOTO 🖼️","VIDEO 📹","STREAM 📺","MUSIC 🎧",
+    "BASS 🔊","BEAT 🎶","PLAY ▶️","PAUSE ⏸️",
+    "RECORD ⏺️","KEYBOARD ⌨️","MOUSE 🖱️","MODEM 📡",
+    "LAN 🔌","VPN 🔐","PASSWORD 🔑","ACCOUNT 👤",
+    "PROFILE 🪪","STATUS 🟢","OFFLINE 🔴","ONLINE 🟢",
+    "CHAT 💬","VOICE 🎙️","NOTEBOOK 📒","PEN 🖊️",
+    "BOOK 📚","SCHOOL 🎒","EXAM 📝","MARKS 💯",
+    "TEACHER 👨‍🏫","STUDENT 🎓","CRICKET 🏏","FOOTBALL ⚽",
+    "GAMER 🎮","PRO PLAYER 😎","NOOB 🤡","LEGEND 🔥",
+    "MISSION 🎯","VICTORY 🏆","DEFEAT 😢","MAP 🗺️",
+    "CAR 🚗","BIKE 🏍️","BUS 🚌","TRAIN 🚆",
+    "AEROPLANE ✈️","HELICOPTER 🚁","ROCKET 🚀","MOON 🌙",
+    "SUN ☀️","STAR ⭐","GALAXY 🌌","PLANET 🪐",
+    "MOUNTAIN ⛰️","RIVER 🌊","SEA 🌊","BEACH 🏖️",
+    "DESERT 🏜️","FOREST 🌲","JUNGLE 🌴","ANIMAL 🐯",
+    "TIGER 🐅","LION 🦁","ELEPHANT 🐘","MONKEY 🐒",
+    "DOG 🐶","CAT 🐱","BIRD 🐦","EAGLE 🦅",
+    "FOOD 🍽️","ICE CREAM 🍦","CAKE 🎂","CHOCOLATE 🍫",
+    "ROBOT 🤖","AI 🧠","HACKER 💻","SCRIPT 🧾",
+    "CHEAT 😈","ADMIN 👑","MODERATOR 🛡️","SERVER OWNER 🔥",
+    "LEGENDARY 🏆","MYTHIC 🔥","EPIC ⭐","RARE 💎",
+    "COMMON 🥱","OP PLAYER 😎","BOT 🤖","NPC 🤡",
+    "TRYHARD 😤","PRO 💪","KING MODE 👑","GOD MODE ⚡",
+    "INTERNET 🌐","BROWSER 🌍","SEARCH 🔍","DOWNLOAD ⬇️",
+    "UPLOAD ⬆️","UPDATE 🔄","PATCH 🛠️","BUG 🐞",
+    "FIX 🔧","WINDOW 🪟","DOOR 🚪","LOCK 🔒",
+    "KEY 🔑","LIGHT 💡","FAN 🌀","AC ❄️",
+    "HEATER 🔥","BED 🛏️","PILLOW 🛌","BLANKET 🛋️",
+    "ROOM 🏠","HOUSE 🏡","BUILDING 🏢","CITY 🌆",
+    "COUNTRY 🇮🇳","WORLD 🌍","UNIVERSE 🌌","TIME ⏳",
+    "CLOCK ⏰","WATCH ⌚","ALARM ⏰","MORNING 🌅",
+    "NIGHT 🌙","DREAM 💭","POWER ⚡","ENERGY 🔋"
+}
+
+for i = 1, 200 do
+    table.insert(messages, "TMKX MEIN "..items[(i-1) % #items + 1])
+end
+
+-- ==============================
+-- GUI
+-- ==============================
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "SAMEER_V1"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame", screenGui)
+frame.Size = UDim2.new(0, 360, 0, 320)
+frame.Position = UDim2.new(0.5, -180, 0.5, -160)
+frame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+frame.BorderSizePixel = 3
+frame.BorderColor3 = Color3.fromRGB(0,255,255)
+frame.Active = true
+frame.Draggable = true
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, -40, 0, 35)
+title.Position = UDim2.new(0,10,0,5)
+title.BackgroundTransparency = 1
+title.Text = "Sameer V1 - Chat Spammer"
+title.TextColor3 = Color3.new(1,1,1)
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 24
+
+local nameBox = Instance.new("TextBox", frame)
+nameBox.Size = UDim2.new(0, 220, 0, 30)
+nameBox.Position = UDim2.new(0.5, -110, 0, 50)
+nameBox.BackgroundColor3 = Color3.fromRGB(45,45,45)
+nameBox.BorderColor3 = Color3.fromRGB(0,255,255)
+nameBox.PlaceholderText = "Type name here..."
+nameBox.Text = ""
+nameBox.TextColor3 = Color3.new(1,1,1)
+
+local delayBox = Instance.new("TextBox", frame)
+delayBox.Size = UDim2.new(0, 120, 0, 30)
+delayBox.Position = UDim2.new(0.5, -60, 0, 90)
+delayBox.BackgroundColor3 = Color3.fromRGB(45,45,45)
+delayBox.BorderColor3 = Color3.fromRGB(0,255,255)
+delayBox.PlaceholderText = "Delay in seconds"
+delayBox.Text = "1.3"
+delayBox.TextColor3 = Color3.new(1,1,1)
+
+local statusLabel = Instance.new("TextLabel", frame)
+statusLabel.Size = UDim2.new(1, -20, 0, 25)
+statusLabel.Position = UDim2.new(0,10,0,130)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "Status: Stopped"
+statusLabel.TextColor3 = Color3.fromRGB(150,255,150)
+statusLabel.Font = Enum.Font.SourceSansBold
+statusLabel.TextSize = 16
+
+local startButton = Instance.new("TextButton", frame)
+startButton.Size = UDim2.new(0,80,0,35)
+startButton.Position = UDim2.new(0,10,0,230)
+startButton.Text = "START"
+startButton.BackgroundColor3 = Color3.fromRGB(0,180,0)
+startButton.TextColor3 = Color3.new(1,1,1)
+
+local stopButton = Instance.new("TextButton", frame)
+stopButton.Size = UDim2.new(0,80,0,35)
+stopButton.Position = UDim2.new(1,-90,0,230)
+stopButton.Text = "STOP"
+stopButton.BackgroundColor3 = Color3.fromRGB(200,0,0)
+stopButton.TextColor3 = Color3.new(1,1,1)
+
+local closeButton = Instance.new("TextButton", frame)
+closeButton.Size = UDim2.new(0,25,0,25)
+closeButton.Position = UDim2.new(1,-30,0,5)
+closeButton.Text = "X"
+closeButton.BackgroundColor3 = Color3.fromRGB(200,0,0)
+closeButton.TextColor3 = Color3.new(1,1,1)
+closeButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+
+local function sendMessage(msg)
+    if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+        TextChatService.TextChannels.RBXGeneral:SendAsync(msg)
+    else
+        game:GetService("ReplicatedStorage")
+            .DefaultChatSystemChatEvents
+            .SayMessageRequest:FireServer(msg, "All")
+    end
+end
+
+local spamming = false
+local index = 1
+local sentCount = 0
+local prefix = "%$%$%$%$%$%$%%$%%$%$%$%$%$$%$%$%%$%$%%$%$%%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$%$% "
+local signatureLine = prefix.."$€R1PT B¥ $ÅMĒËR"
+
+startButton.MouseButton1Click:Connect(function()
+    spamming = true
+    statusLabel.Text = "Status: RUNNING"
+    task.spawn(function()
+        while spamming do
+            local name = nameBox.Text
+            if name == "" then name = "Player" end
+            local delayTime = tonumber(delayBox.Text) or 1.3
+
+            local msg
+            if sentCount ~= 0 and sentCount % 10 == 0 then
+                msg = signatureLine
+            else
+                msg = prefix.." "..name.." "..messages[index]
+                index = index + 1
+                if index > #messages then index = 1 end
+            end
+
+            sendMessage(msg)
+            sentCount = sentCount + 1
+            task.wait(delayTime)
+        end
+    end)
+end)
+
+stopButton.MouseButton1Click:Connect(function()
+    spamming = false
+    statusLabel.Text = "Status: Stopped"
+end)
+
+print("Sameer V1 Loaded - Prefix + Name + 200+ TMKX MEIN Lines with Adjustable Delay")
+]] )()
